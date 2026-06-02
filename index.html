@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>薪动 · 让每一秒都看得见 — Money Come</title>
+<meta name="description" content="薪动 Money Come · 把工作时间变成跳动的数字。实时薪资 / 智能记账 / AI 报告 / 个税计算。iOS 17+ 原生应用。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-0: #08111F;
+    --bg-1: #0A1628;
+    --bg-2: #1A2B45;
+    --bg-3: #233C5F;
+    --gold: #FFD700;
+    --gold-warm: #F0C75E;
+    --gold-deep: #B8860B;
+    --ink: #F4F1E8;
+    --ink-mute: rgba(244, 241, 232, 0.62);
+    --ink-faint: rgba(244, 241, 232, 0.28);
+    --line: rgba(255, 215, 0, 0.18);
+    --serif: 'Noto Serif SC', 'Songti SC', serif;
+    --sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg-1);
+    color: var(--ink);
+    overflow-x: hidden;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 0%, rgba(255, 215, 0, 0.08), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 95% 30%, rgba(35, 60, 95, 0.7), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 215, 0, 0.05), transparent 60%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    z-index: -2;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,215,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,215,0,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+  .container { width: min(1280px, 92vw); margin: 0 auto; }
+
+  nav.top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 22px 0;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    background: rgba(10, 22, 40, 0.55);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top .container { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+  .logo .mark { font-family: var(--serif); font-weight: 900; font-size: 22px; color: var(--gold); letter-spacing: 0.05em; }
+  .logo .sub { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.25em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a { color: var(--ink-mute); text-decoration: none; font-size: 13px; letter-spacing: 0.08em; transition: color .3s ease; position: relative; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links .cta { border: 1px solid var(--gold); color: var(--gold); padding: 10px 20px; border-radius: 999px; font-size: 12px; transition: all .3s ease; }
+  .nav-links .cta:hover { background: var(--gold); color: var(--bg-1); }
+  @media (max-width: 720px) { .nav-links a:not(.cta) { display: none; } }
+
+  .hero { position: relative; min-height: 100vh; padding: 140px 0 80px; display: flex; align-items: center; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+  @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 32px; opacity: 0; animation: fadeUp .9s .1s ease both; }
+  .eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+
+  h1.hero-title { font-family: var(--serif); font-weight: 900; font-size: clamp(48px, 8.5vw, 124px); line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 28px; }
+  h1.hero-title .word { display: inline-block; opacity: 0; animation: fadeUp 1s ease both; }
+  h1.hero-title .word:nth-child(1) { animation-delay: .25s; }
+  h1.hero-title .word:nth-child(2) { animation-delay: .4s; }
+  h1.hero-title .accent { color: var(--gold); font-style: italic; font-weight: 400; position: relative; }
+  h1.hero-title .accent::after { content: ''; position: absolute; bottom: 8%; left: 0; right: 0; height: 8px; background: var(--gold); opacity: 0.15; transform: skewY(-2deg); }
+
+  .lede { font-size: clamp(15px, 1.4vw, 18px); color: var(--ink-mute); max-width: 480px; margin-bottom: 44px; opacity: 0; animation: fadeUp 1s .55s ease both; line-height: 1.75; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; opacity: 0; animation: fadeUp 1s .7s ease both; }
+  .btn-app { display: inline-flex; align-items: center; gap: 14px; padding: 18px 28px; background: var(--gold); color: var(--bg-1); text-decoration: none; border-radius: 4px; font-weight: 500; font-size: 14px; letter-spacing: 0.05em; position: relative; overflow: hidden; transition: transform .3s ease; }
+  .btn-app::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4), transparent 70%); transform: translateX(-100%); transition: transform .8s ease; }
+  .btn-app:hover { transform: translateY(-2px); }
+  .btn-app:hover::before { transform: translateX(100%); }
+  .btn-app svg { width: 22px; height: 22px; }
+
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 13px; letter-spacing: 0.1em; border-bottom: 1px solid var(--ink-faint); padding-bottom: 4px; transition: all .3s ease; }
+  .btn-ghost:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .ticker-panel { position: relative; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(255,215,0,0.04), rgba(35,60,95,0.3)); backdrop-filter: blur(20px); padding: 36px 40px; border-radius: 2px; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,215,0,0.08); opacity: 0; animation: fadeUp 1.2s .9s ease both; }
+  .ticker-panel::before { content: ''; position: absolute; top: -1px; left: -1px; width: 30px; height: 30px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+  .ticker-panel::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 30px; height: 30px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+  .ticker-label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.2em; margin-bottom: 16px; }
+  .ticker-label .live { color: var(--gold); display: inline-flex; align-items: center; gap: 6px; }
+  .ticker-label .live::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; }
+
+  .ticker-amount { font-family: var(--mono); font-weight: 700; font-size: clamp(38px, 5.5vw, 64px); color: var(--ink); line-height: 1; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .ticker-amount .currency { color: var(--gold); font-weight: 300; margin-right: 6px; }
+  .ticker-amount .decimals { color: var(--gold-warm); font-size: 0.55em; margin-left: 4px; }
+  .ticker-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; padding-top: 24px; border-top: 1px dashed var(--line); }
+  .ticker-meta div .k { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); letter-spacing: 0.2em; margin-bottom: 6px; }
+  .ticker-meta div .v { font-family: var(--mono); font-size: 16px; color: var(--ink); font-weight: 500; }
+
+  .scroll-cue { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; color: var(--ink-faint); text-transform: uppercase; writing-mode: vertical-rl; animation: fadeUp 1s 1.4s ease both; }
+  .scroll-cue::after { content: ''; position: absolute; bottom: -50px; left: 50%; width: 1px; height: 40px; background: linear-gradient(180deg, var(--gold), transparent); animation: scrollLine 2s ease-in-out infinite; }
+
+  section { padding: 120px 0; position: relative; }
+  .section-head { display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: end; margin-bottom: 80px; border-bottom: 1px solid var(--line); padding-bottom: 40px; }
+  @media (max-width: 720px) { .section-head { grid-template-columns: 1fr; gap: 16px; } }
+  .section-num { font-family: var(--mono); font-size: 13px; color: var(--gold); letter-spacing: 0.2em; }
+  .section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.5vw, 60px); line-height: 1.05; letter-spacing: -0.01em; }
+  .section-title em { color: var(--gold); font-style: italic; font-weight: 400; }
+
+  .features { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+  .feature { grid-column: span 6; background: rgba(10, 22, 40, 0.4); border: 1px solid rgba(255, 215, 0, 0.1); padding: 44px 40px; position: relative; transition: all .5s cubic-bezier(.2, .8, .2, 1); overflow: hidden; min-height: 320px; display: flex; flex-direction: column; }
+  .feature:nth-child(1) { grid-column: span 7; }
+  .feature:nth-child(2) { grid-column: span 5; }
+  .feature:nth-child(3) { grid-column: span 5; }
+  .feature:nth-child(4) { grid-column: span 7; }
+  @media (max-width: 880px) { .feature, .feature:nth-child(n) { grid-column: span 12; } }
+  .feature::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,215,0,0.08), transparent 50%); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  .feature:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .feature:hover::before { opacity: 1; }
+
+  .feature-num { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.3em; margin-bottom: 28px; }
+  .feature-icon { width: 56px; height: 56px; margin-bottom: 28px; color: var(--gold); opacity: 0.85; }
+  .feature h3 { font-family: var(--serif); font-size: 28px; font-weight: 600; margin-bottom: 16px; line-height: 1.2; }
+  .feature h3 .en { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: 0.3em; text-transform: uppercase; margin-top: 8px; font-weight: 300; }
+  .feature p { color: var(--ink-mute); font-size: 14.5px; line-height: 1.75; margin-top: auto; }
+
+  .stats { background: rgba(8, 17, 31, 0.6); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 70px 0; margin-top: 60px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+  @media (max-width: 720px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat .num { font-family: var(--serif); font-weight: 900; font-size: clamp(40px, 5vw, 64px); color: var(--gold); line-height: 1; letter-spacing: -0.02em; }
+  .stat .label { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: 0.25em; margin-top: 14px; text-transform: uppercase; }
+
+  .manifesto { padding: 140px 0; text-align: center; position: relative; }
+  .manifesto-mark { font-family: var(--serif); font-size: 180px; color: var(--gold); opacity: 0.1; line-height: 0.5; margin-bottom: -40px; }
+  .manifesto p { font-family: var(--serif); font-size: clamp(24px, 3vw, 40px); font-weight: 400; line-height: 1.4; max-width: 900px; margin: 0 auto; letter-spacing: -0.005em; }
+  .manifesto p em { color: var(--gold); font-style: italic; }
+  .manifesto-author { margin-top: 36px; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: 0.3em; text-transform: uppercase; }
+
+  .final-cta { padding: 100px 0 120px; text-align: center; border-top: 1px solid var(--line); }
+  .final-cta h2 { font-family: var(--serif); font-size: clamp(40px, 6vw, 80px); line-height: 1; margin-bottom: 32px; font-weight: 600; }
+  .final-cta h2 em { color: var(--gold); font-style: italic; font-weight: 400; }
+
+  footer { border-top: 1px solid var(--line); padding: 60px 0 40px; background: rgba(8, 17, 31, 0.6); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  footer h4 { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 18px; font-weight: 500; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 10px; }
+  footer a { color: var(--ink-mute); text-decoration: none; font-size: 14px; transition: color .3s ease; }
+  footer a:hover { color: var(--gold); }
+  footer p.about { color: var(--ink-mute); font-size: 14px; line-height: 1.75; max-width: 320px; }
+  .footer-base { display: flex; justify-content: space-between; padding-top: 30px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: 0.2em; flex-wrap: wrap; gap: 12px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+  @keyframes scrollLine { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav class="top">
+  <div class="container">
+    <a href="#" class="logo">
+      <span class="mark">薪动</span>
+      <span class="sub">MoneyCome / 002</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">功能</a></li>
+      <li><a href="#manifesto">理念</a></li>
+      <li><a href="support.html">支持</a></li>
+      <li><a href="#download" class="cta">下载 App</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">iOS 17+ · 原生 SwiftUI 应用</div>
+      <h1 class="hero-title">
+        <span class="word">让每一秒</span><br />
+        <span class="word"><span class="accent">都看得见</span>。</span>
+      </h1>
+      <p class="lede">
+        薪动把你的工作时间换算成跳动的数字，每秒一次。<br />
+        在屏幕上、Widget 上、灵动岛上 —— 你能<strong style="color:var(--ink);font-weight:500">实时</strong>感受到自己正在赚钱。
+      </p>
+      <div class="cta-row">
+        <a href="#" class="btn-app" id="download">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.04c-.03-2.94 2.4-4.36 2.51-4.43-1.37-2-3.5-2.28-4.26-2.31-1.81-.18-3.54 1.07-4.46 1.07-.93 0-2.34-1.04-3.85-1.01-1.98.03-3.81 1.15-4.83 2.92-2.06 3.57-.53 8.84 1.48 11.74.99 1.42 2.16 3.01 3.7 2.95 1.49-.06 2.05-.96 3.85-.96s2.31.96 3.88.93c1.6-.03 2.61-1.44 3.59-2.87 1.13-1.65 1.59-3.25 1.62-3.34-.04-.02-3.11-1.19-3.14-4.69M14.05 3.55c.82-1 1.38-2.39 1.22-3.78-1.18.05-2.62.79-3.47 1.78-.76.88-1.43 2.29-1.25 3.66 1.32.1 2.67-.67 3.5-1.66"/></svg>
+          <div>
+            <div style="font-size:10px;letter-spacing:0.15em;font-weight:300;opacity:0.7;">DOWNLOAD ON THE</div>
+            <div style="font-size:18px;font-weight:600;letter-spacing:0.02em;line-height:1;margin-top:2px;">App Store</div>
+          </div>
+        </a>
+        <a href="#features" class="btn-ghost">探索功能 →</a>
+      </div>
+    </div>
+
+    <div class="ticker-panel">
+      <div class="ticker-label">
+        <span>今日实时收入</span>
+        <span class="live">LIVE</span>
+      </div>
+      <div class="ticker-amount">
+        <span class="currency">¥</span><span id="num">328</span><span class="decimals">.<span id="dec">42</span></span>
+      </div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:0.2em;margin-top:8px;">
+        +¥0.0481 / SECOND
+      </div>
+      <div class="ticker-meta">
+        <div><div class="k">本月</div><div class="v">¥7,284</div></div>
+        <div><div class="k">税后</div><div class="v">¥6,512</div></div>
+        <div><div class="k">距离目标</div><div class="v">38%</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">— 01 / 功能</div>
+      <h2 class="section-title">为<em>每一分钟</em>赋予<br />可被感知的形态。</h2>
+    </div>
+
+    <div class="features">
+      <div class="feature reveal">
+        <div class="feature-num">F.001</div>
+        <svg class="feature-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="32" cy="32" r="26" />
+          <path d="M32 16 V 32 L 42 38" stroke-linecap="round" />
+          <circle cx="32" cy="32" r="2" fill="currentColor" />
+        </svg>
+        <h3>实时薪资<span class="en">Live Salary Stream</span></h3>
+        <p>把月薪拆分到每一秒。从你打卡那一刻起，数字开始跳动 — 在 Widget、灵动岛、锁屏上同步呈现。看见时间，就是看见钱。</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-num">F.002</div>
+        <svg class="feature-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="14" width="44" height="40" rx="4" />
+          <path d="M10 24 H 54" />
+          <path d="M22 8 V 18 M 42 8 V 18" stroke-linecap="round" />
+          <circle cx="22" cy="38" r="2" fill="currentColor" />
+          <path d="M30 38 H 46" stroke-linecap="round" />
+        </svg>
+        <h3>智能记账<span class="en">Effortless Bookkeeping</span></h3>
+        <p>自动分类、可视化趋势。每一笔支出都换算成「相当于多少分钟的工作」—— 让花钱变得有重量。</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-num">F.003</div>
+        <svg class="feature-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 50 L 24 36 L 34 44 L 52 22" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M44 22 H 52 V 30" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="36" r="2.5" fill="currentColor" />
+          <circle cx="34" cy="44" r="2.5" fill="currentColor" />
+        </svg>
+        <h3>AI 财务报告<span class="en">AI Financial Insight</span></h3>
+        <p>每月一份 AI 生成的财务诊断 — 解读你的消费习惯、储蓄潜力、隐性浪费。冷静、克制、专业。</p>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-num">F.004</div>
+        <svg class="feature-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="14" y="10" width="36" height="44" rx="3" />
+          <path d="M22 22 H 42 M 22 30 H 42 M 22 38 H 34" stroke-linecap="round" />
+          <circle cx="42" cy="44" r="6" fill="currentColor" opacity="0.2" stroke="currentColor"/>
+          <path d="M40 44 L 42 46 L 45 42" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h3>个税计算<span class="en">Tax Calculator</span></h3>
+        <p>内置 2024 个税公式。专项扣除、年终奖、税前税后 —— 一键看清，每一分都有出处。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="container stats-grid">
+      <div class="stat"><div class="num">100%</div><div class="label">本地存储</div></div>
+      <div class="stat"><div class="num">0</div><div class="label">数据上传</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">Widget 尺寸</div></div>
+      <div class="stat"><div class="num">∞</div><div class="label">使用时长</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto">
+  <div class="container reveal">
+    <div class="manifesto-mark">"</div>
+    <p>
+      时间，是我们最公平的货币。<br />
+      薪动让你<em>看见</em>它的流动，<br />
+      也让你<em>记住</em>它的重量。
+    </p>
+    <div class="manifesto-author">— 设计哲学 / DESIGN PHILOSOPHY</div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container reveal">
+    <h2>从这<em>一秒</em>开始，<br />让薪水<em>动</em>起来。</h2>
+    <a href="#" class="btn-app" style="margin-top:8px;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.04c-.03-2.94 2.4-4.36 2.51-4.43-1.37-2-3.5-2.28-4.26-2.31-1.81-.18-3.54 1.07-4.46 1.07-.93 0-2.34-1.04-3.85-1.01-1.98.03-3.81 1.15-4.83 2.92-2.06 3.57-.53 8.84 1.48 11.74.99 1.42 2.16 3.01 3.7 2.95 1.49-.06 2.05-.96 3.85-.96s2.31.96 3.88.93c1.6-.03 2.61-1.44 3.59-2.87 1.13-1.65 1.59-3.25 1.62-3.34-.04-.02-3.11-1.19-3.14-4.69M14.05 3.55c.82-1 1.38-2.39 1.22-3.78-1.18.05-2.62.79-3.47 1.78-.76.88-1.43 2.29-1.25 3.66 1.32.1 2.67-.67 3.5-1.66"/></svg>
+      <div>
+        <div style="font-size:10px;letter-spacing:0.15em;font-weight:300;opacity:0.7;">DOWNLOAD ON THE</div>
+        <div style="font-size:18px;font-weight:600;letter-spacing:0.02em;line-height:1;margin-top:2px;">App Store</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo" style="margin-bottom:18px;display:inline-flex;">
+          <span class="mark">薪动</span>
+          <span class="sub">MoneyCome</span>
+        </a>
+        <p class="about">一款本地化的薪资可视化与记账工具。<br />全部数据存于设备，零上传、零追踪。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#features">功能介绍</a></li>
+          <li><a href="#download">下载 App</a></li>
+          <li><a href="#manifesto">设计理念</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="support.html">技术支持</a></li>
+          <li><a href="support.html#faq">常见问题</a></li>
+          <li><a href="support.html#contact">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>法务</h4>
+        <ul>
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div>© 2024 — 2025 薪动 / MoneyCome. ALL RIGHTS RESERVED.</div>
+      <div>MADE IN CN · iOS 17+</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    const numEl = document.getElementById('num');
+    const decEl = document.getElementById('dec');
+    let intPart = 328;
+    let decPart = 42;
+    setInterval(() => {
+      decPart += 5;
+      if (decPart >= 100) { decPart -= 100; intPart += 1; }
+      numEl.textContent = intPart.toLocaleString();
+      decEl.textContent = String(decPart).padStart(2, '0');
+    }, 1000);
+  })();
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.querySelectorAll('.feature').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+</script>
+</body>
+</html>
