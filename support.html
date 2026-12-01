@@ -1,468 +1,151 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>技术支持 · 薪动 Money Come</title>
-<meta name="description" content="薪动 Money Come 技术支持页 · 常见问题 FAQ 与联系方式。" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg-1: #0A1628; --bg-2: #1A2B45;
-    --gold: #FFD700; --gold-warm: #F0C75E;
-    --ink: #F4F1E8; --ink-mute: rgba(244,241,232,.62); --ink-faint: rgba(244,241,232,.28);
-    --line: rgba(255,215,0,.18);
-    --serif: 'Noto Serif SC', serif;
-    --sans: 'Noto Sans SC', -apple-system, sans-serif;
-    --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--sans); background: var(--bg-1); color: var(--ink);
-    overflow-x: hidden; font-weight: 300; line-height: 1.7; -webkit-font-smoothing: antialiased;
-  }
-  body::before {
-    content: ''; position: fixed; inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 15% 0%, rgba(255,215,0,.08), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 95% 30%, rgba(35,60,95,.7), transparent 55%),
-      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
-    z-index: -2;
-  }
-  body::after {
-    content: ''; position: fixed; inset: 0;
-    background-image: linear-gradient(rgba(255,215,0,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,215,0,.04) 1px, transparent 1px);
-    background-size: 80px 80px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
-    z-index: -1; pointer-events: none;
-  }
-  .grain {
-    position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .05; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
-  }
-  .container { width: min(1080px, 92vw); margin: 0 auto; }
-
-  nav.top {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 22px 0;
-    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
-    background: rgba(10,22,40,.55); border-bottom: 1px solid var(--line);
-  }
-  nav.top .container { display: flex; align-items: center; justify-content: space-between; max-width: 1280px; width: min(1280px, 92vw); }
-  .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
-  .logo .mark { font-family: var(--serif); font-weight: 900; font-size: 22px; color: var(--gold); letter-spacing: .05em; }
-  .logo .sub { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); letter-spacing: .25em; text-transform: uppercase; }
-  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
-  .nav-links a { color: var(--ink-mute); text-decoration: none; font-size: 13px; letter-spacing: .08em; transition: color .3s ease; }
-  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
-  .nav-links .cta { border: 1px solid var(--gold); color: var(--gold); padding: 10px 20px; border-radius: 999px; font-size: 12px; transition: all .3s ease; }
-  .nav-links .cta:hover { background: var(--gold); color: var(--bg-1); }
-  @media (max-width: 720px) { .nav-links a:not(.cta):not(.active) { display: none; } }
-
-  /* Page header */
-  .page-head {
-    padding: 180px 0 80px;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-  }
-  .page-head .eyebrow {
-    display: inline-flex; align-items: center; gap: 12px;
-    font-family: var(--mono); font-size: 11px; color: var(--gold);
-    letter-spacing: .3em; text-transform: uppercase; margin-bottom: 32px;
-  }
-  .page-head .eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
-  .page-head h1 {
-    font-family: var(--serif); font-weight: 900;
-    font-size: clamp(48px, 7vw, 96px); line-height: .95;
-    letter-spacing: -.02em; margin-bottom: 28px;
-  }
-  .page-head h1 em { color: var(--gold); font-style: italic; font-weight: 400; }
-  .page-head p {
-    color: var(--ink-mute); font-size: 16px; max-width: 600px; line-height: 1.75;
-  }
-  .breadcrumb {
-    font-family: var(--mono); font-size: 11px; color: var(--ink-faint);
-    letter-spacing: .25em; margin-bottom: 24px; text-transform: uppercase;
-  }
-  .breadcrumb a { color: var(--ink-mute); text-decoration: none; }
-  .breadcrumb a:hover { color: var(--gold); }
-
-  /* Section */
-  section { padding: 100px 0; }
-  .section-head {
-    display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: end;
-    margin-bottom: 60px; border-bottom: 1px solid var(--line); padding-bottom: 32px;
-  }
-  @media (max-width: 720px) { .section-head { grid-template-columns: 1fr; gap: 16px; } }
-  .section-num { font-family: var(--mono); font-size: 13px; color: var(--gold); letter-spacing: .2em; }
-  .section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 4vw, 48px); line-height: 1.1; }
-  .section-title em { color: var(--gold); font-style: italic; font-weight: 400; }
-
-  /* FAQ */
-  .faq-list { display: flex; flex-direction: column; }
-  .faq {
-    border-top: 1px solid var(--line);
-    padding: 28px 0;
-    cursor: pointer;
-    transition: background .3s ease;
-  }
-  .faq:last-child { border-bottom: 1px solid var(--line); }
-  .faq summary {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 60px 1fr auto;
-    gap: 24px;
-    align-items: baseline;
-    cursor: pointer;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq .num {
-    font-family: var(--mono); font-size: 12px; color: var(--gold);
-    letter-spacing: .2em; padding-top: 6px;
-  }
-  .faq .q {
-    font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px);
-    font-weight: 600; line-height: 1.35; color: var(--ink);
-    transition: color .3s ease;
-  }
-  .faq .toggle {
-    width: 36px; height: 36px; border: 1px solid var(--line);
-    border-radius: 50%; position: relative; flex-shrink: 0;
-    transition: all .4s cubic-bezier(.2,.8,.2,1);
-  }
-  .faq .toggle::before, .faq .toggle::after {
-    content: ''; position: absolute; top: 50%; left: 50%;
-    width: 12px; height: 1px; background: var(--gold);
-    transform: translate(-50%, -50%); transition: transform .4s ease;
-  }
-  .faq .toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
-  .faq[open] .toggle { background: var(--gold); border-color: var(--gold); transform: rotate(45deg); }
-  .faq[open] .toggle::before, .faq[open] .toggle::after { background: var(--bg-1); }
-  .faq[open] .q { color: var(--gold); }
-  .faq:hover .q { color: var(--gold); }
-  .faq .a {
-    margin-top: 20px;
-    margin-left: 84px;
-    color: var(--ink-mute);
-    font-size: 15px; line-height: 1.85;
-    max-width: 720px;
-    border-left: 2px solid var(--gold);
-    padding-left: 24px;
-    animation: slideDown .5s ease;
-  }
-  @media (max-width: 600px) {
-    .faq summary { grid-template-columns: 36px 1fr auto; gap: 16px; }
-    .faq .a { margin-left: 52px; padding-left: 16px; }
-  }
-  @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .faq .a strong { color: var(--ink); font-weight: 500; }
-  .faq .a code {
-    font-family: var(--mono); font-size: 13px;
-    background: rgba(255,215,0,.08); color: var(--gold-warm);
-    padding: 2px 8px; border-radius: 3px;
-  }
-
-  /* Contact */
-  .contact-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
-    margin-top: 40px;
-  }
-  @media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; } }
-  .contact-card {
-    border: 1px solid var(--line);
-    background: rgba(10,22,40,.4);
-    padding: 36px 32px;
-    position: relative;
-    transition: all .4s ease;
-    text-decoration: none;
-    color: inherit;
-    display: block;
-  }
-  .contact-card::before {
-    content: ''; position: absolute; top: -1px; left: -1px;
-    width: 24px; height: 24px;
-    border-top: 1px solid var(--gold); border-left: 1px solid var(--gold);
-  }
-  .contact-card:hover { border-color: var(--gold); transform: translateY(-4px); }
-  .contact-card .icon { width: 36px; height: 36px; color: var(--gold); margin-bottom: 24px; }
-  .contact-card .label {
-    font-family: var(--mono); font-size: 11px; color: var(--ink-faint);
-    letter-spacing: .25em; text-transform: uppercase; margin-bottom: 12px;
-  }
-  .contact-card .title {
-    font-family: var(--serif); font-size: 22px; font-weight: 600;
-    margin-bottom: 8px;
-  }
-  .contact-card .desc { color: var(--ink-mute); font-size: 14px; line-height: 1.6; }
-  .contact-card .arrow {
-    margin-top: 24px;
-    font-family: var(--mono); font-size: 12px; color: var(--gold);
-    letter-spacing: .2em; opacity: 0; transform: translateX(-8px);
-    transition: all .4s ease;
-  }
-  .contact-card:hover .arrow { opacity: 1; transform: translateX(0); }
-
-  /* Pre-FAQ banner */
-  .banner {
-    border: 1px solid var(--line);
-    padding: 40px;
-    background: linear-gradient(135deg, rgba(255,215,0,.04), rgba(35,60,95,.3));
-    margin-bottom: 60px;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 32px;
-    align-items: center;
-    position: relative;
-  }
-  @media (max-width: 720px) { .banner { grid-template-columns: 1fr; } }
-  .banner .icon {
-    width: 64px; height: 64px; color: var(--gold); flex-shrink: 0;
-  }
-  .banner h3 {
-    font-family: var(--serif); font-size: 24px; font-weight: 600; margin-bottom: 8px;
-  }
-  .banner p { color: var(--ink-mute); font-size: 14px; line-height: 1.7; }
-
-  /* Footer */
-  footer { border-top: 1px solid var(--line); padding: 60px 0 40px; background: rgba(8,17,31,.6); margin-top: 80px; }
-  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
-  @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-  footer h4 { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: .25em; text-transform: uppercase; margin-bottom: 18px; font-weight: 500; }
-  footer ul { list-style: none; }
-  footer li { margin-bottom: 10px; }
-  footer a { color: var(--ink-mute); text-decoration: none; font-size: 14px; transition: color .3s ease; }
-  footer a:hover { color: var(--gold); }
-  footer p.about { color: var(--ink-mute); font-size: 14px; line-height: 1.75; max-width: 320px; }
-  .footer-base { display: flex; justify-content: space-between; padding-top: 30px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: .2em; flex-wrap: wrap; gap: 12px; }
-
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
-  .reveal.in { opacity: 1; transform: translateY(0); }
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="查看月薪與幣別設定、小工具、動態島、恢復購買及管理資料的方式。">
+    <title data-title-zh-hant="技術支援｜掙了麼" data-title-en="Support | MoneyCome" data-title-zh-hans="技术支持｜挣了么">技術支援｜掙了麼</title>
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
 </head>
 <body>
-<div class="grain"></div>
-
-<nav class="top">
-  <div class="container">
-    <a href="index.html" class="logo">
-      <span class="mark">薪动</span>
-      <span class="sub">MoneyCome / 002</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html#features">功能</a></li>
-      <li><a href="index.html#manifesto">理念</a></li>
-      <li><a href="support.html" class="active">支持</a></li>
-      <li><a href="index.html#download" class="cta">下载 App</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="page-head">
-  <div class="container">
-    <div class="breadcrumb"><a href="index.html">薪动</a> &nbsp;/&nbsp; 技术支持</div>
-    <div class="eyebrow">SUPPORT CENTER · 002</div>
-    <h1>有问题？<br /><em>这里有答案</em>。</h1>
-    <p>我们整理了用户最常问的几个问题。如果没找到你想要的，欢迎通过 App Store 与我们联系 — 通常 24 小时内回复。</p>
-  </div>
+<header class="site-header">
+    <div class="shell topbar">
+        <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><span class="clock"></span></span>
+            <span data-locale lang="zh-Hant">掙了麼</span><span data-locale lang="en">MoneyCome</span><span data-locale lang="zh-Hans">挣了么</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html"><span data-locale lang="zh-Hant">首頁</span><span data-locale lang="en">Home</span><span data-locale lang="zh-Hans">首页</span></a></li>
+                <li><a href="privacy.html"><span data-locale lang="zh-Hant">隱私權政策</span><span data-locale lang="en">Privacy Policy</span><span data-locale lang="zh-Hans">隐私政策</span></a></li>
+                <li><a href="support.html" aria-current="page"><span data-locale lang="zh-Hant">技術支援</span><span data-locale lang="en">Support</span><span data-locale lang="zh-Hans">技术支持</span></a></li>
+            </ul>
+        </nav>
+        <div class="language-control">
+            <select id="language" aria-label="語言">
+                <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+                <option value="en" lang="en">English</option>
+                <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+            </select>
+        </div>
+    </div>
 </header>
 
-<section id="faq">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="section-num">— 01 / 常见问题</div>
-      <h2 class="section-title"><em>FAQ</em><br />常见问题</h2>
-    </div>
+<main class="document">
+    <h1><span data-locale lang="zh-Hant">技術支援</span><span data-locale lang="en">Support</span><span data-locale lang="zh-Hans">技术支持</span></h1>
 
-    <div class="banner reveal">
-      <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="32" cy="32" r="26" />
-        <path d="M32 20 V 34" stroke-linecap="round" />
-        <circle cx="32" cy="42" r="2" fill="currentColor" />
-      </svg>
-      <div>
-        <h3>开始使用前，先看这里</h3>
-        <p>薪动是一款<strong style="color:var(--ink);font-weight:500">完全本地化</strong>的应用 — 你的薪资数据、记账记录从不离开设备。下面是用户最关心的几个话题。</p>
-      </div>
-    </div>
+    <section class="faq" id="faq">
+        <h2><span data-locale lang="zh-Hant">常見問題</span><span data-locale lang="en">Frequently asked questions</span><span data-locale lang="zh-Hans">常见问题</span></h2>
 
-    <div class="faq-list">
-      <details class="faq" open>
-        <summary>
-          <span class="num">Q.001</span>
-          <span class="q">薪资计算不准确，怎么办？</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="a">
-          请进入 <code>设置 → 薪资配置</code>，确认月薪、工作天数、每日工作时长是否正确。<br />
-          薪动按「<strong>每秒</strong>」精确换算 — 即 月薪 ÷ 当月工作秒数。如果你是非全勤、有调休或跨月发薪，请在 <code>工作日历</code> 中调整。<br />
-          也可以在 <code>设置 → 个税计算</code> 中开启 / 关闭税前税后切换。
+        <details>
+            <summary><span data-locale lang="zh-Hant">如何設定月薪、工作時間與幣別？</span><span data-locale lang="en">How do I set my salary, work schedule, and currency?</span><span data-locale lang="zh-Hans">如何设置月薪、工作时间与币种？</span></summary>
+            <div class="answer" data-locale lang="zh-Hant">
+                <p>在 App 的「設定」中開啟「薪資設定」，填寫月薪和每月工作天數，並選擇幣別。再開啟「工作時間」設定工作日及上下班時間。若有午休，可在「午休設定」中調整。</p>
+            </div>
+            <div class="answer" data-locale lang="en">
+                <p>In the app, open Settings → Salary to enter your monthly pay and workdays per month and choose your currency. Open Work schedule to set your working days and start and end times. Use Lunch break to set a break if you take one.</p>
+            </div>
+            <div class="answer" data-locale lang="zh-Hans">
+                <p>在 App 的「设置」中打开「薪资设置」，填写月薪和每月工作天数，并选择币种。再打开「工作时间」设置工作日和上下班时间。如有午休，可在「午休设置」中调整。</p>
+            </div>
+        </details>
+
+        <details>
+            <summary><span data-locale lang="zh-Hant">如何加入主畫面或鎖定畫面小工具、開啟動態島？</span><span data-locale lang="en">How do I add widgets and enable Dynamic Island?</span><span data-locale lang="zh-Hans">如何添加主屏幕或锁屏小组件、开启灵动岛？</span></summary>
+            <div class="answer" data-locale lang="zh-Hant">
+                <p>在<strong>主畫面</strong>長按空白處，點一下「編輯」→「加入小工具」，搜尋掙了麼，選擇尺寸後加入。</p>
+                <p>長按<strong>鎖定畫面</strong>，選擇「自訂」→「鎖定畫面」，點一下小工具區域，選擇掙了麼並儲存。</p>
+                <p>在支援的 iPhone 上，Pro 使用者可在 App 設定的「即時顯示」區段開啟<strong>動態島</strong>。請先設定月薪和工作時間，並確認 iOS 已允許此 App 的即時動態。</p>
+            </div>
+            <div class="answer" data-locale lang="en">
+                <p>To add a <strong>Home Screen widget</strong>, touch and hold an empty area, choose Edit → Add Widget, search for MoneyCome, and add the size you want.</p>
+                <p>For a <strong>Lock Screen widget</strong>, touch and hold the Lock Screen, choose Customize → Lock Screen, tap the widget area, and add a MoneyCome widget.</p>
+                <p>On a supported iPhone, Pro users can turn on <strong>Dynamic Island</strong> in the app’s Settings. Set up your salary and work schedule first, and make sure iOS allows Live Activities for MoneyCome.</p>
+            </div>
+            <div class="answer" data-locale lang="zh-Hans">
+                <p>在<strong>主屏幕</strong>长按空白处，轻点「编辑」→「添加小组件」，搜索挣了么，选择尺寸后添加。</p>
+                <p>长按<strong>锁屏</strong>，选择「自定」→「锁定屏幕」，轻点小组件区域，选择挣了么并保存。</p>
+                <p>在支持的 iPhone 上，Pro 用户可在 App 设置的「实时显示」中开启「<strong>灵动岛</strong>实时显示」。请先设置月薪和工作时间，并确认 iOS 已允许此 App 的实时活动。</p>
+            </div>
+        </details>
+
+        <details>
+            <summary><span data-locale lang="zh-Hant">免費版和 Pro 有什麼差別？以前買過終身版怎麼辦？</span><span data-locale lang="en">What does Pro add, and how do I restore a lifetime purchase?</span><span data-locale lang="zh-Hans">免费版和 Pro 有什么区别？之前买过终身版怎么办？</span></summary>
+            <div class="answer" data-locale lang="zh-Hant">
+                <p>免費版提供收入估算、下班倒數、支出記錄與小工具。Pro 提供動態島與鎖定畫面即時動態、更高的 AI 報告使用額度、無限目標與無浮水印分享卡。可選自動續訂的年訂閱或一次性終身買斷，價格以 App 內顯示為準。</p>
+                <p>曾買過終身版，可用原購買的 Apple 帳號，在「設定」→「MoneyCome Pro」點一下「回復購買」，自動恢復 Pro 終身權益。</p>
+            </div>
+            <div class="answer" data-locale lang="en">
+                <p>The free app includes earnings estimates, the workday countdown, expense tracking, and widgets. Pro adds Live Activities on the Lock Screen and Dynamic Island, a higher AI report allowance, unlimited goals, and share cards without a watermark. Choose an auto-renewing annual subscription or a one-time lifetime purchase. Check the price in the app.</p>
+                <p>If you bought lifetime access before, use the original Apple Account and tap Restore purchases under Settings → MoneyCome Pro. Your lifetime Pro access is restored automatically.</p>
+            </div>
+            <div class="answer" data-locale lang="zh-Hans">
+                <p>免费版提供收入估算、下班倒计时、支出记录与小组件。Pro 提供灵动岛与锁屏实时活动、更高的 AI 报告使用额度、无限目标和无水印分享卡。可选自动续订的年度订阅或一次性终身买断，价格以 App 内显示为准。</p>
+                <p>以前买过终身版，可用原购买的 Apple 账户，在「设置」→「MoneyCome Pro」点击「恢复购买」，自动恢复 Pro 终身权益。</p>
+            </div>
+        </details>
+
+        <details>
+            <summary><span data-locale lang="zh-Hant">AI 財務報告會上傳我的支出備註嗎？</span><span data-locale lang="en">Do AI financial reports upload my expense notes?</span><span data-locale lang="zh-Hans">AI 财务报告会上传我的支出备注吗？</span></summary>
+            <div class="answer" data-locale lang="zh-Hant">
+                <p>不會。只有在你明確同意並主動產生報告時，App 才會透過 HTTPS 傳送去識別化的摘要，摘要不包含備註原文。傳送欄位詳見<a href="privacy.html">隱私權政策</a>。</p>
+            </div>
+            <div class="answer" data-locale lang="en">
+                <p>No. The app sends a de-identified summary over HTTPS only after you consent and request a report. It never includes the original notes. See the <a href="privacy.html">Privacy Policy</a> for the fields sent.</p>
+            </div>
+            <div class="answer" data-locale lang="zh-Hans">
+                <p>不会。只有在你明确授权并主动生成报告时，App 才会通过 HTTPS 发送脱敏汇总，汇总不包含备注原文。发送字段详见<a href="privacy.html">隐私政策</a>。</p>
+            </div>
+        </details>
+
+        <details>
+            <summary><span data-locale lang="zh-Hant">如何匯出或清除資料、取消訂閱？</span><span data-locale lang="en">How do I export or clear data, or cancel a subscription?</span><span data-locale lang="zh-Hans">如何导出或清除数据、取消订阅？</span></summary>
+            <div class="answer" data-locale lang="zh-Hant">
+                <p>目前沒有完整資料匯出功能。若要<strong>留存單份報告</strong>，可在報告詳情選擇「分享報告」，透過 iOS 分享選單複製或儲存文字。</p>
+                <p>可在 App 內刪除個別支出或目標。若要<strong>移除 App 與本機資料</strong>，請在 iOS 選擇「刪除 App」。</p>
+                <p>若要<strong>取消訂閱</strong>，開啟 iOS「設定」→ 你的姓名（Apple 帳號）→「訂閱項目」，選擇 MoneyCome Pro 年度方案並取消訂閱。</p>
+            </div>
+            <div class="answer" data-locale lang="en">
+                <p>A full data export is currently unavailable. To <strong>keep an individual report</strong>, open it, tap Share report, and use the iOS share sheet to copy or save the text.</p>
+                <p>You can delete individual expenses or goals in the app. To <strong>remove the app and its local data</strong>, choose Delete App in iOS.</p>
+                <p>To <strong>cancel a subscription</strong>, open iOS Settings → your name (Apple Account) → Subscriptions. Select the MoneyCome Pro annual plan and tap Cancel Subscription.</p>
+            </div>
+            <div class="answer" data-locale lang="zh-Hans">
+                <p>目前没有完整数据导出功能。如需<strong>留存单份报告</strong>，可在报告详情点击「分享报告」，通过 iOS 分享菜单复制或保存文本。</p>
+                <p>可在 App 内删除单笔支出或单个目标。若要<strong>移除 App 和本地数据</strong>，请在 iOS 选择「删除 App」。</p>
+                <p>若要<strong>取消订阅</strong>，打开 iOS「设置」→ 你的姓名（Apple 账户）→「订阅」，选择 MoneyCome Pro 年度方案并取消订阅。</p>
+            </div>
+        </details>
+    </section>
+
+    <section class="contact feature" id="contact">
+        <div data-locale lang="zh-Hant">
+            <h2>聯絡支援</h2>
+            <p>開啟 <a href="https://apps.apple.com/us/app/%E6%8C%A3%E4%BA%86%E4%B9%88/id6775732185">App Store 產品頁</a>，在「評分與評論」留下建議。若頁面顯示「App 支援」，可從該入口取得協助。</p>
+            <p>如遇到操作問題，可到 <a href="https://github.com/djfireny-netizen/moneyCome-site/issues">GitHub Issues</a> 提供 App 版本、iOS 版本與重現步驟。Issues 為公開頁面，請勿張貼薪資、支出明細或 Apple 帳號資料。</p>
         </div>
-      </details>
-
-      <details class="faq">
-        <summary>
-          <span class="num">Q.002</span>
-          <span class="q">数据会上传到服务器吗？</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="a">
-          <strong>不会。</strong>所有数据（薪资设置、工作记录、支出、目标、成就）使用 Apple 的 SwiftData 框架存储在<strong>设备本地</strong>，并受 iOS 系统级加密保护。<br />
-          我们没有运营任何服务器，也无法读取你的数据。详情可查看<a href="privacy.html" style="color:var(--gold);">隐私政策</a>。
+        <div data-locale lang="en">
+            <h2>Contact support</h2>
+            <p>Open the <a href="https://apps.apple.com/us/app/%E6%8C%A3%E4%BA%86%E4%B9%88/id6775732185">App Store product page</a> to leave feedback under Ratings &amp; Reviews. If App Support appears on the page, use it to get help.</p>
+            <p>For technical issues, share your app version, iOS version, and steps to reproduce in <a href="https://github.com/djfireny-netizen/moneyCome-site/issues">GitHub Issues</a>. Issues are public. Keep salary, expense, and Apple Account details private.</p>
         </div>
-      </details>
-
-      <details class="faq">
-        <summary>
-          <span class="num">Q.003</span>
-          <span class="q">AI 报告功能怎么用？</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="a">
-          AI 智能报告需要先订阅 <strong>薪动 Premium</strong>。订阅后，进入 <code>报告 → 生成 AI 报告</code>，选择月份即可。<br />
-          报告生成时，仅会传输你的<strong>匿名化金额统计数据</strong>（不含姓名、联系方式等任何身份信息）至 DeepSeek 服务，全程加密。<br />
-          每月生成一份新报告，历史报告保存在本地。
+        <div data-locale lang="zh-Hans">
+            <h2>联系支持</h2>
+            <p>打开 <a href="https://apps.apple.com/us/app/%E6%8C%A3%E4%BA%86%E4%B9%88/id6775732185">App Store 产品页</a>，在「评分与评论」留下建议。如果页面显示「App 支持」，可从该入口获取帮助。</p>
+            <p>如遇操作问题，可到 <a href="https://github.com/djfireny-netizen/moneyCome-site/issues">GitHub Issues</a> 提供 App 版本、iOS 版本和复现步骤。Issues 为公开页面，请勿发布薪资、支出明细或 Apple 账户信息。</p>
         </div>
-      </details>
+    </section>
+</main>
 
-      <details class="faq">
-        <summary>
-          <span class="num">Q.004</span>
-          <span class="q">如何恢复购买？</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="a">
-          若你已在其他设备购买过 Premium，或重装应用后内购未生效，请前往 <code>设置 → 恢复购买</code>，使用同一 Apple ID 登录即可一键恢复。<br />
-          如恢复失败，请检查网络连接并确保 App Store 已登录正确账号。
-        </div>
-      </details>
-
-      <details class="faq">
-        <summary>
-          <span class="num">Q.005</span>
-          <span class="q">支持哪些 iPhone？</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="a">
-          薪动需要 <strong>iOS 17 及以上</strong>系统，理论上支持 iPhone XS / XR 及之后所有机型。<br />
-          灵动岛功能需要 iPhone 14 Pro / Pro Max 或更新机型。Widget 功能在所有支持 iOS 17 的设备上均可使用。
-        </div>
-      </details>
-
-      <details class="faq">
-        <summary>
-          <span class="num">Q.006</span>
-          <span class="q">如何联系开发者反馈问题？</span>
-          <span class="toggle"></span>
-        </summary>
-        <div class="a">
-          最快的方式是在 <strong>App Store 薪动详情页</strong>底部点击「App 支持」按钮，或在该页面留下评论 — 我们会在每条评论下方回复。<br />
-          也欢迎对功能提出建议，我们会在每个版本中优先采纳高频反馈。
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="section-num">— 02 / 联系</div>
-      <h2 class="section-title"><em>Contact</em><br />联系方式</h2>
-    </div>
-
-    <p style="color:var(--ink-mute);font-size:15px;max-width:640px;line-height:1.85;">
-      薪动是一支极小的独立团队 — 我们没有客服热线，但我们读每一条消息。请通过以下渠道联系我们：
-    </p>
-
-    <div class="contact-grid">
-      <a href="#" class="contact-card reveal">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="8" y="6" width="32" height="36" rx="4" />
-          <path d="M16 14 H 32 M 16 22 H 32 M 16 30 H 26" stroke-linecap="round" />
-        </svg>
-        <div class="label">CHANNEL / 01</div>
-        <div class="title">App Store 反馈</div>
-        <div class="desc">在 App Store 详情页底部「App 支持」按钮下方留言，我们会优先处理。</div>
-        <div class="arrow">前往 →</div>
-      </a>
-
-      <a href="mailto:#" class="contact-card reveal">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="6" y="10" width="36" height="28" rx="3" />
-          <path d="M6 14 L 24 26 L 42 14" stroke-linejoin="round" />
-        </svg>
-        <div class="label">CHANNEL / 02</div>
-        <div class="title">邮件支持</div>
-        <div class="desc">通过 App 内「设置 → 邮件反馈」直接发送给开发者，附带匿名诊断信息。</div>
-        <div class="arrow">App 内打开 →</div>
-      </a>
-
-      <a href="privacy.html" class="contact-card reveal">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M24 4 L 38 10 V 24 C 38 33 32 40 24 44 C 16 40 10 33 10 24 V 10 Z" stroke-linejoin="round"/>
-          <path d="M18 24 L 22 28 L 30 20" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="label">CHANNEL / 03</div>
-        <div class="title">隐私 / 法务</div>
-        <div class="desc">隐私相关问题、数据请求或法务事宜，请通过隐私政策页所列方式联系。</div>
-        <div class="arrow">查看政策 →</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container" style="width:min(1280px,92vw);">
-    <div class="footer-grid">
-      <div>
-        <a href="index.html" class="logo" style="margin-bottom:18px;display:inline-flex;">
-          <span class="mark">薪动</span>
-          <span class="sub">MoneyCome</span>
-        </a>
-        <p class="about">一款本地化的薪资可视化与记账工具。<br />全部数据存于设备，零上传、零追踪。</p>
-      </div>
-      <div>
-        <h4>产品</h4>
-        <ul>
-          <li><a href="index.html#features">功能介绍</a></li>
-          <li><a href="index.html#download">下载 App</a></li>
-          <li><a href="index.html#manifesto">设计理念</a></li>
+<footer class="site-footer">
+    <div class="shell footer-inner">
+        <small>© 2026 <span data-locale lang="zh-Hant">掙了麼</span><span data-locale lang="en">MoneyCome</span><span data-locale lang="zh-Hans">挣了么</span></small>
+        <ul class="footer-links">
+            <li><a href="privacy.html"><span data-locale lang="zh-Hant">隱私權政策</span><span data-locale lang="en">Privacy Policy</span><span data-locale lang="zh-Hans">隐私政策</span></a></li>
+            <li><a href="support.html" aria-current="page"><span data-locale lang="zh-Hant">技術支援</span><span data-locale lang="en">Support</span><span data-locale lang="zh-Hans">技术支持</span></a></li>
         </ul>
-      </div>
-      <div>
-        <h4>支持</h4>
-        <ul>
-          <li><a href="support.html">技术支持</a></li>
-          <li><a href="#faq">常见问题</a></li>
-          <li><a href="#contact">联系我们</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>法务</h4>
-        <ul>
-          <li><a href="privacy.html">隐私政策</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-        </ul>
-      </div>
     </div>
-    <div class="footer-base">
-      <div>© 2024 — 2025 薪动 / MoneyCome. ALL RIGHTS RESERVED.</div>
-      <div>MADE IN CN · iOS 17+</div>
-    </div>
-  </div>
 </footer>
-
-<script>
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
 </body>
 </html>

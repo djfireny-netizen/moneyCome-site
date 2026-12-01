@@ -1,104 +1,185 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>薪动 - 隐私政策 | Money Come - Privacy Policy</title>
-    <style>
-        /* 简洁现代的样式 */
-        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.8; color: #333; }
-        h1 { color: #1a1a2e; border-bottom: 2px solid #FFD700; padding-bottom: 10px; }
-        h2 { color: #2d3436; margin-top: 30px; }
-        .date { color: #666; font-size: 0.9em; }
-        .section { margin: 20px 0; }
-        hr { border: none; border-top: 1px solid #eee; margin: 40px 0; }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="了解掙了麼如何在本機儲存資料、處理可選的 AI 財務報告與 App 內購買。">
+    <title data-title-zh-hant="隱私權政策｜掙了麼" data-title-en="Privacy Policy | MoneyCome" data-title-zh-hans="隐私政策｜挣了么">隱私權政策｜掙了麼</title>
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
 </head>
 <body>
-    <h1>🔒 薪动 隐私政策</h1>
-    <p class="date">最后更新日期：2024年12月</p>
-    
-    <div class="section">
-        <h2>概述</h2>
-        <p>薪动（Money Come）是一款本地化的薪资可视化与记账工具。我们高度重视您的隐私保护。</p>
+<header class="site-header">
+    <div class="shell topbar">
+        <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><span class="clock"></span></span>
+            <span data-locale lang="zh-Hant">掙了麼</span><span data-locale lang="en">MoneyCome</span><span data-locale lang="zh-Hans">挣了么</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html"><span data-locale lang="zh-Hant">首頁</span><span data-locale lang="en">Home</span><span data-locale lang="zh-Hans">首页</span></a></li>
+                <li><a href="privacy.html" aria-current="page"><span data-locale lang="zh-Hant">隱私權政策</span><span data-locale lang="en">Privacy Policy</span><span data-locale lang="zh-Hans">隐私政策</span></a></li>
+                <li><a href="support.html"><span data-locale lang="zh-Hant">技術支援</span><span data-locale lang="en">Support</span><span data-locale lang="zh-Hans">技术支持</span></a></li>
+            </ul>
+        </nav>
+        <div class="language-control">
+            <select id="language" aria-label="語言">
+                <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+                <option value="en" lang="en">English</option>
+                <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+            </select>
+        </div>
     </div>
-    
-    <div class="section">
-        <h2>数据收集与使用</h2>
-        <p><strong>我们不收集任何个人身份信息。</strong></p>
-        <p>薪动的所有数据（包括薪资设置、工作记录、支出记录、目标等）均存储在您设备本地，使用 Apple 的 SwiftData 框架。我们无法访问、查看或传输您的任何数据。</p>
-    </div>
-    
-    <div class="section">
-        <h2>AI 分析功能</h2>
-        <p>当您使用 AI 智能报告功能时，您的收支汇总数据（不含个人身份信息）会通过加密连接发送至第三方 AI 服务（DeepSeek）以生成分析报告。传输的数据仅包含金额统计数据，不包含您的姓名、联系方式或其他个人身份信息。</p>
-    </div>
-    
-    <div class="section">
-        <h2>第三方服务</h2>
-        <ul>
-            <li><strong>Apple StoreKit</strong>：用于处理应用内购买，由 Apple 管理支付信息</li>
-            <li><strong>DeepSeek API</strong>：用于 AI 报告生成，仅传输匿名化的统计数据</li>
+</header>
+
+<main class="document">
+    <article class="policy" data-locale lang="zh-Hant">
+        <h1>隱私權政策</h1>
+        <p class="updated">更新日期 <time datetime="2026-12">2026 年 12 月</time></p>
+
+        <section class="document-section">
+            <h2>概述</h2>
+            <p>掙了麼（MoneyCome）預設在裝置上處理你的收入估算、支出與目標。使用基本功能無須啟用 AI 財務報告。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>本機儲存與小工具</h2>
+            <p>薪資設定、工作時間、收入、支出、目標與已產生的報告預設以 SwiftData 保存在裝置上。App 透過同一裝置上的 App Group 共享必要的本機資料，供小工具讀取。</p>
+            <p>本網站使用瀏覽器的本機儲存記住你選擇的網站語言。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>可選的 AI 財務報告</h2>
+            <p>第一次使用前，App 會顯示資料傳送說明，並要求你明確同意。只有你主動產生或重新產生報告時，App 才會透過 HTTPS 將去識別化的摘要送至開發者的安全代理。代理呼叫阿里雲百煉（DashScope）產生報告文字，結果回傳 App 並儲存在本機。</p>
+            <ul>
+                <li>摘要包含報告週期與起訖日期、幣別、報告語言、已設定的薪資數值（月薪、日薪與時薪）、收入合計、工時與工作天數。</li>
+                <li>支出資料包含總額、筆數、分類金額合計，以及最多三筆最高額支出的日期、分類和金額。</li>
+                <li>App 不會上傳支出備註原文（<code>note</code>）、目標名稱、聯絡人、照片、位置或廣告識別碼。</li>
+            </ul>
+        </section>
+
+        <section class="document-section">
+            <h2>匿名識別碼與限流</h2>
+            <p>報告請求可能隨附 App 在裝置上隨機產生的匿名用戶端識別碼，供代理限制請求頻率、防止濫用。此識別碼不連結你的身分，也不作為追蹤用途。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>App 內購買</h2>
+            <p>Apple 透過 StoreKit 處理 MoneyCome Pro 年訂閱與終身買斷。App 使用 Apple 驗證過的交易辨識並恢復 Pro 權益。開發者不會收到你的完整付款資料。已購買舊版終身方案的使用者保留 Pro 終身權益，可用原購買的 Apple 帳號恢復購買。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>兒童隱私</h2>
+            <p>本 App 並非為兒童設計。若你是家長或監護人，並認為子女透過本 App 提供了個人資料，請透過下方的支援入口聯絡我們。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>政策更新與聯絡方式</h2>
+            <p>政策更新會刊登在本頁，並更新上方日期。若有隱私疑問，請參閱<a href="support.html#contact">技術支援頁面的聯絡方式</a>。</p>
+        </section>
+    </article>
+
+    <article class="policy" data-locale data-fallback lang="en">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Updated <time datetime="2026-12">December 2026</time></p>
+
+        <section class="document-section">
+            <h2>Overview</h2>
+            <p>MoneyCome processes your earnings estimates, expenses, and goals on your device by default. You can use the core features without enabling AI financial reports.</p>
+        </section>
+
+        <section class="document-section">
+            <h2>On-device storage and widgets</h2>
+            <p>Your salary settings, work schedule, earnings, expenses, goals, and generated reports are stored on your device by default using SwiftData. The app uses an on-device App Group to share the local data its widgets need.</p>
+            <p>This website uses browser local storage to remember your language selection.</p>
+        </section>
+
+        <section class="document-section">
+            <h2>Optional AI financial reports</h2>
+            <p>Before your first report, the app explains what will be sent and asks for your explicit consent. When you request or regenerate a report, the app sends a de-identified summary over HTTPS to the developer’s secure proxy. The proxy calls Alibaba Cloud DashScope to generate the report text. The result returns to the app and is stored on your device.</p>
+            <ul>
+                <li>The summary includes the report period and its dates, currency, report language, configured monthly, daily, and hourly pay when available, total earnings, hours worked, and days worked.</li>
+                <li>Expense data includes the total amount and number of expenses, totals by category, and the date, category, and amount of up to the three largest expenses.</li>
+                <li>The app never uploads your original expense notes (<code>note</code>), goal names, contacts, photos, location, or advertising identifiers.</li>
+            </ul>
+        </section>
+
+        <section class="document-section">
+            <h2>Anonymous identifier and rate limiting</h2>
+            <p>A report request may include a random anonymous client ID generated on your device. The proxy uses it to limit request rates and prevent abuse. This ID is neither linked to your identity nor used for tracking.</p>
+        </section>
+
+        <section class="document-section">
+            <h2>In-app purchases</h2>
+            <p>Apple handles MoneyCome Pro annual subscriptions and lifetime purchases through StoreKit. The app uses Apple-verified transactions to recognize and restore Pro access. The developer does not receive your full payment details. Existing lifetime buyers retain lifetime Pro access and can restore the purchase with the original Apple Account.</p>
+        </section>
+
+        <section class="document-section">
+            <h2>Children’s privacy</h2>
+            <p>The app is not directed at children. If you are a parent or guardian and believe your child provided personal information through the app, please contact us using the support options below.</p>
+        </section>
+
+        <section class="document-section">
+            <h2>Policy updates and contact</h2>
+            <p>We publish policy updates on this page and revise the date above. For privacy questions, see the <a href="support.html#contact">support contact options</a>.</p>
+        </section>
+    </article>
+
+    <article class="policy" data-locale lang="zh-Hans">
+        <h1>隐私政策</h1>
+        <p class="updated">更新日期 <time datetime="2026-12">2026 年 12 月</time></p>
+
+        <section class="document-section">
+            <h2>概述</h2>
+            <p>挣了么（MoneyCome）默认在设备上处理你的收入估算、支出和目标。使用基本功能无需启用 AI 财务报告。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>本地存储与小组件</h2>
+            <p>薪资设置、工作时间、收入、支出、目标及已生成的报告默认通过 SwiftData 保存在设备上。App 通过同一设备上的 App Group 共享必要的本地数据，供小组件读取。</p>
+            <p>本网站使用浏览器本地存储记住你选择的网站语言。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>可选的 AI 财务报告</h2>
+            <p>首次使用前，App 会展示数据传送说明，并要求你明确授权。只有你主动生成或重新生成报告时，App 才会通过 HTTPS 将脱敏汇总发送至开发者的安全代理。代理调用阿里云百炼（DashScope）生成报告文本，结果返回 App 并保存在本地。</p>
+            <ul>
+                <li>汇总包含报告周期和起止日期、币种、报告语言、已设置的薪资数值（月薪、日薪和时薪）、收入合计、工时和工作天数。</li>
+                <li>支出数据包含总额、笔数、分类金额合计，以及最多三笔最高额支出的日期、分类和金额。</li>
+                <li>App 不会上传支出备注原文（<code>note</code>）、目标名称、联系人、照片、位置或广告标识符。</li>
+            </ul>
+        </section>
+
+        <section class="document-section">
+            <h2>匿名标识与限流</h2>
+            <p>报告请求可附带 App 在设备上随机生成的匿名客户端 ID，用于代理限制请求频率、防止滥用。该标识不关联你的身份，也不用于追踪。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>App 内购买</h2>
+            <p>Apple 通过 StoreKit 处理 MoneyCome Pro 年度订阅和终身买断。App 使用 Apple 验证过的交易识别并恢复 Pro 权益。开发者不会收到你的完整付款信息。已购买旧版终身方案的用户保留 Pro 终身权益，可用原购买的 Apple 账户恢复购买。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>儿童隐私</h2>
+            <p>本 App 并非为儿童设计。如果你是家长或监护人，并认为子女通过本 App 提供了个人信息，请通过下方支持入口联系我们。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>政策更新与联系方式</h2>
+            <p>政策更新会发布在本页，并更新上方日期。如有隐私疑问，请查看<a href="support.html#contact">技术支持页面的联系方式</a>。</p>
+        </section>
+    </article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell footer-inner">
+        <small>© 2026 <span data-locale lang="zh-Hant">掙了麼</span><span data-locale lang="en">MoneyCome</span><span data-locale lang="zh-Hans">挣了么</span></small>
+        <ul class="footer-links">
+            <li><a href="privacy.html" aria-current="page"><span data-locale lang="zh-Hant">隱私權政策</span><span data-locale lang="en">Privacy Policy</span><span data-locale lang="zh-Hans">隐私政策</span></a></li>
+            <li><a href="support.html"><span data-locale lang="zh-Hant">技術支援</span><span data-locale lang="en">Support</span><span data-locale lang="zh-Hans">技术支持</span></a></li>
         </ul>
     </div>
-    
-    <div class="section">
-        <h2>数据安全</h2>
-        <p>您的数据存储在设备本地，受 iOS 系统级安全保护。我们不运营任何服务器来存储用户数据。</p>
-    </div>
-    
-    <div class="section">
-        <h2>儿童隐私</h2>
-        <p>本应用不面向 13 岁以下儿童，我们不会故意收集儿童的个人信息。</p>
-    </div>
-    
-    <div class="section">
-        <h2>隐私政策变更</h2>
-        <p>如本政策有更新，我们会在应用内通知。继续使用本应用即表示您接受更新后的政策。</p>
-    </div>
-    
-    <div class="section">
-        <h2>联系我们</h2>
-        <p>如有任何隐私相关问题，请通过 App Store 页面联系我们。</p>
-    </div>
-    
-    <hr>
-    
-    <h1>🔒 Privacy Policy</h1>
-    <p class="date">Last updated: December 2024</p>
-    
-    <div class="section">
-        <h2>Overview</h2>
-        <p>Money Come (薪动) is a local salary visualization and expense tracking tool. We take your privacy very seriously.</p>
-    </div>
-    
-    <div class="section">
-        <h2>Data Collection</h2>
-        <p><strong>We do not collect any personally identifiable information.</strong></p>
-        <p>All data in Money Come (salary settings, work sessions, expenses, goals) is stored locally on your device using Apple's SwiftData framework. We cannot access, view, or transmit any of your data.</p>
-    </div>
-    
-    <div class="section">
-        <h2>AI Analysis Feature</h2>
-        <p>When you use the AI Smart Report feature, anonymized financial summary data (no personal identifiers) is sent via encrypted connection to a third-party AI service (DeepSeek) to generate analysis reports.</p>
-    </div>
-    
-    <div class="section">
-        <h2>Third-Party Services</h2>
-        <ul>
-            <li><strong>Apple StoreKit</strong>: Handles in-app purchases; payment info managed by Apple</li>
-            <li><strong>DeepSeek API</strong>: Powers AI reports; receives only anonymized statistics</li>
-        </ul>
-    </div>
-    
-    <div class="section">
-        <h2>Data Security</h2>
-        <p>Your data is stored locally and protected by iOS system-level security. We do not operate any servers to store user data.</p>
-    </div>
-    
-    <div class="section">
-        <h2>Contact</h2>
-        <p>For privacy concerns, please contact us through our App Store page.</p>
-    </div>
+</footer>
 </body>
 </html>
