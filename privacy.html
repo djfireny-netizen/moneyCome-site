@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="了解 Earnflow 如何在本機儲存資料、處理可選的 AI 財務報告與 App 內購買。">
+    <meta name="description" content="了解 Earnflow 如何儲存本機資料，以及如何處理選用的 AI 功能、城市定位、獎勵影片與意見回饋。">
     <title data-title-zh-hant="隱私權政策｜Earnflow" data-title-en="Privacy Policy | Earnflow" data-title-zh-hans="隐私政策｜Earnflow">隱私權政策｜Earnflow</title>
     <link rel="stylesheet" href="site.css">
     <script src="site.js" defer></script>
@@ -38,34 +38,31 @@
         <p class="updated">更新日期 <time datetime="2026-12">2026 年 12 月</time></p>
 
         <section class="document-section">
-            <h2>概述</h2>
-            <p>Earnflow（原 MoneyCome／掙了麼）預設在裝置上處理你的收入估算、支出與目標。使用基本功能無須啟用 AI 財務報告。</p>
-        </section>
-
-        <section class="document-section">
-            <h2>本機儲存與小工具</h2>
-            <p>薪資設定、工作時間、收入、支出、目標與已產生的報告預設以 SwiftData 保存在裝置上。App 透過同一裝置上的 App Group 共享必要的本機資料，供小工具讀取。</p>
+            <h2>裝置本機儲存</h2>
+            <p>使用 Earnflow 無須註冊帳號。薪資、排班、收支、儲蓄目標和歷史報告預設透過 SwiftData 儲存在裝置上。App 透過同一裝置的 App Group 共享小工具及即時動態所需的收入和排班資料。</p>
             <p>本網站使用瀏覽器的本機儲存記住你選擇的網站語言。</p>
         </section>
 
         <section class="document-section">
-            <h2>可選的 AI 財務報告</h2>
-            <p>第一次使用前，App 會顯示資料傳送說明，並要求你明確同意。只有你主動產生或重新產生報告時，App 才會透過 HTTPS 將去識別化的摘要送至開發者的安全代理。代理呼叫阿里雲百煉（DashScope）產生報告文字，結果回傳 App 並儲存在本機。</p>
-            <ul>
-                <li>摘要包含報告週期與起訖日期、幣別、報告語言、已設定的薪資數值（月薪、日薪與時薪）、收入合計、工時與工作天數。</li>
-                <li>支出資料包含總額、筆數、分類金額合計，以及最多三筆最高額支出的日期、分類和金額。</li>
-                <li>App 不會上傳支出備註原文（<code>note</code>）、目標名稱、聯絡人、照片、位置或廣告識別碼。</li>
-            </ul>
+            <h2>選用 AI 功能</h2>
+            <p>首次產生 AI 財務報告前，Earnflow 會徵求你的明確同意。你主動產生報告時，App 會傳送去識別化的摘要，包括統計期間、貨幣、語言、薪資數值、收入、工作天數與工時、各類支出總額，以及最多三筆大額支出的日期、類別和金額。同意後主動抽取 AI 戰利品盲盒時，App 會傳送所選消費風格、貨幣、語言和已啟用的城市名稱，盲盒不會傳送個人財務金額。兩類請求均不包含支出備註原文、目標名稱原文或姓名、電郵等可直接識別身分的資料。</p>
+            <p>請求透過 HTTPS 傳送至位於香港的開發者代理，再交由阿里雲百煉（千問），可能在中國大陸處理。代理會傳回結果，不會持久儲存請求或產生的內容。為防止濫用，代理會使用隨機安裝識別碼及可取得的來源 IP 位址，把雜湊值及時間戳記暫存在記憶體，限制每小時的請求次數，並記錄報告期間類型、請求狀態與所需時間等運作資訊。阿里雲依其自身規則處理與保留資料。你可在 App 的「設定」→「關於」→「私隱政策」撤回授權，停止往後的 AI 資料傳輸。</p>
         </section>
 
         <section class="document-section">
-            <h2>匿名識別碼與限流</h2>
-            <p>報告請求可能隨附 App 在裝置上隨機產生的匿名用戶端識別碼，供代理限制請求頻率、防止濫用。此識別碼不連結你的身分，也不作為追蹤用途。</p>
+            <h2>選用城市定位</h2>
+            <p>僅當你在盲盒點選「使用定位」時，Earnflow 才會要求在使用 App 期間取得大致位置。App 透過 Apple 定位服務辨識城市或地區名稱，並將名稱暫存在裝置上。只有使用線上盲盒時，AI 代理才會收到該名稱。Earnflow 不會向代理傳送座標，也不會記錄行蹤。你可隨時在盲盒清除城市，或在系統設定關閉定位權限。</p>
+        </section>
+
+        <section class="document-section">
+            <h2>選用獎勵影片與追蹤</h2>
+            <p>非 Pro 使用者主動選擇觀看獎勵影片以解鎖 24 小時主題試用或額外盲盒次數時，廣告由 Google Mobile Ads（AdMob）提供。若系統允許，Earnflow 僅在此時按需發出一次 App 追蹤透明度（ATT）請求。拒絕追蹤不影響 App 功能，也不影響看完影片後領取獎勵。你可在系統設定變更選擇。Earnflow Pro 會員一律免廣告，使用 Pro 期間不會收到廣告追蹤請求。</p>
+            <p>AdMob 可能為投放及衡量廣告而處理裝置識別碼、依 IP 位址推估的大致位置、廣告資料、互動紀錄、當機資料、效能資料和其他診斷資料。拒絕追蹤時，系統不會提供廣告識別碼。</p>
         </section>
 
         <section class="document-section">
             <h2>App 內購買</h2>
-            <p>Apple 透過 StoreKit 處理 Earnflow Pro 年訂閱與終身買斷。App 使用 Apple 驗證過的交易辨識並恢復 Pro 權益。開發者不會收到你的完整付款資料。已購買舊版終身方案的使用者保留 Pro 終身權益，可用原購買的 Apple 帳號恢復購買。</p>
+            <p>所有付費交易均由 Apple 透過 StoreKit 2 處理。我們會讀取購買權益以解鎖 Pro，無法取得你的付款卡號或 Apple 帳號（Apple ID）密碼。</p>
         </section>
 
         <section class="document-section">
@@ -74,8 +71,9 @@
         </section>
 
         <section class="document-section">
-            <h2>政策更新與聯絡方式</h2>
-            <p>政策更新會刊登在本頁，並更新上方日期。若有隱私疑問，請參閱<a href="support.html#contact">技術支援頁面的聯絡方式</a>。</p>
+            <h2>資料刪除與技術支援</h2>
+            <p>你可在 App 內刪除可移除的紀錄，也可在 iOS 選擇「刪除 App」，清除裝置上所有 Earnflow 本機資料。如已保留裝置備份或匯出副本，請另行管理。關於私隱或技術支援的問題，請透過以下電郵地址聯絡我們。從「關於」發起意見回饋時，電郵草稿會預填 App 版本、iOS 系統版本與儲存在此裝置的隨機支援編號，寄出前可編輯。</p>
+            <p><a href="mailto:support@aitown.me">support@aitown.me</a></p>
         </section>
     </article>
 
@@ -84,34 +82,31 @@
         <p class="updated">Updated <time datetime="2026-12">December 2026</time></p>
 
         <section class="document-section">
-            <h2>Overview</h2>
-            <p>Earnflow (formerly MoneyCome) processes your earnings estimates, expenses, and goals on your device by default. You can use the core features without enabling AI financial reports.</p>
-        </section>
-
-        <section class="document-section">
-            <h2>On-device storage and widgets</h2>
-            <p>Your salary settings, work schedule, earnings, expenses, goals, and generated reports are stored on your device by default using SwiftData. The app uses an on-device App Group to share the local data its widgets need.</p>
+            <h2>On-device storage</h2>
+            <p>You can use Earnflow without creating an account. Your salary, work schedule, income, expenses, savings goals and past reports are stored on your device using SwiftData. The app shares the earnings and schedule data needed for widgets and Live Activities on the same device through its App Group.</p>
             <p>This website uses browser local storage to remember your language selection.</p>
         </section>
 
         <section class="document-section">
-            <h2>Optional AI financial reports</h2>
-            <p>Before your first report, the app explains what will be sent and asks for your explicit consent. When you request or regenerate a report, the app sends a de-identified summary over HTTPS to the developer’s secure proxy. The proxy calls Alibaba Cloud DashScope to generate the report text. The result returns to the app and is stored on your device.</p>
-            <ul>
-                <li>The summary includes the report period and its dates, currency, report language, configured monthly, daily, and hourly pay when available, total earnings, hours worked, and days worked.</li>
-                <li>Expense data includes the total amount and number of expenses, totals by category, and the date, category, and amount of up to the three largest expenses.</li>
-                <li>The app never uploads your original expense notes (<code>note</code>), goal names, contacts, photos, location, or advertising identifiers.</li>
-            </ul>
+            <h2>Optional AI features</h2>
+            <p>Before the first AI financial report, Earnflow asks for your explicit consent. When you request a report, it sends a redacted summary including the reporting period, currency, language, salary figures, income, number of workdays, hours worked, expense totals by category and the dates, categories and amounts of up to three large expenses. When you choose to roll an AI blind box after consenting, the app sends your selected spending persona, currency, language and city name if enabled. The blind box uses no personal financial amounts. Neither request includes original expense notes, original goal names or direct identifiers such as your name or email.</p>
+            <p>Requests go over HTTPS to our Hong Kong proxy and on to Alibaba Cloud Model Studio (Qwen), where they may be processed in mainland China. The proxy returns the result without keeping the input or output. To prevent abuse, the proxy uses a random installation identifier and, when available, the source IP address. It temporarily keeps hashes and timestamps in memory for hourly rate limits, and logs limited operational metadata such as the report period type, request status and timing. Alibaba Cloud handles its own processing and retention. To stop future AI transfers, withdraw consent in the app under Settings → About → Privacy Policy.</p>
         </section>
 
         <section class="document-section">
-            <h2>Anonymous identifier and rate limiting</h2>
-            <p>A report request may include a random anonymous client ID generated on your device. The proxy uses it to limit request rates and prevent abuse. This ID is neither linked to your identity nor used for tracking.</p>
+            <h2>Optional city location</h2>
+            <p>When you tap Use Location in the blind box, Earnflow requests approximate location while you use the app. Apple Location Services resolves a city or region name, which Earnflow caches on your device. The AI proxy only receives that name when you use the online blind box. Earnflow doesn't send coordinates to its proxy or keep a location history. Clear the city in the blind box or change location access in system Settings at any time.</p>
+        </section>
+
+        <section class="document-section">
+            <h2>Optional rewarded ads and tracking</h2>
+            <p>Google Mobile Ads (AdMob) serves rewarded videos when a non-Pro user chooses to watch one for a 24-hour theme trial or an extra blind-box roll. If the system allows it, Earnflow asks once for App Tracking Transparency permission at that point. Declining doesn't affect app features or your ability to earn a reward by watching. You can change your choice in Settings. Earnflow Pro is ad-free and does not prompt for ad tracking.</p>
+            <p>AdMob may process device identifiers, IP-derived approximate location, advertising data, interactions, crash, performance and other diagnostic data for ads, measurement and diagnostics. The system withholds the advertising identifier if you decline tracking.</p>
         </section>
 
         <section class="document-section">
             <h2>In-app purchases</h2>
-            <p>Apple handles Earnflow Pro annual subscriptions and lifetime purchases through StoreKit. The app uses Apple-verified transactions to recognize and restore Pro access. The developer does not receive your full payment details. Existing lifetime buyers retain lifetime Pro access and can restore the purchase with the original Apple Account.</p>
+            <p>Apple processes all payments through StoreKit 2. We receive purchase entitlement information to unlock Pro. We cannot access your payment card number or Apple Account (Apple ID) password.</p>
         </section>
 
         <section class="document-section">
@@ -120,8 +115,9 @@
         </section>
 
         <section class="document-section">
-            <h2>Policy updates and contact</h2>
-            <p>We publish policy updates on this page and revise the date above. For privacy questions, see the <a href="support.html#contact">support contact options</a>.</p>
+            <h2>Data deletion and support</h2>
+            <p>Delete individual records in the app where available, or choose Delete App in iOS to remove all local Earnflow data. If you have kept a device backup or exported a copy, manage that copy separately. For privacy questions or technical support, email us. The editable feedback draft from About includes the app version, iOS version and a randomly generated support ID stored on this device.</p>
+            <p><a href="mailto:support@aitown.me">support@aitown.me</a></p>
         </section>
     </article>
 
@@ -130,34 +126,31 @@
         <p class="updated">更新日期 <time datetime="2026-12">2026 年 12 月</time></p>
 
         <section class="document-section">
-            <h2>概述</h2>
-            <p>Earnflow（原 MoneyCome / 挣了么）默认在设备上处理你的收入估算、支出和目标。使用基本功能无需启用 AI 财务报告。</p>
+            <h2>设备本地存储</h2>
+            <p>使用 Earnflow 无需注册账号。薪资、排班、收支、储蓄目标和历史报告默认通过 SwiftData 保存在设备本地。App 通过同一设备上的 App Group 共享小组件及灵动岛所需的收入和排班数据。</p>
+            <p>本网站使用浏览器本地存储记住你选择的语言。</p>
         </section>
 
         <section class="document-section">
-            <h2>本地存储与小组件</h2>
-            <p>薪资设置、工作时间、收入、支出、目标及已生成的报告默认通过 SwiftData 保存在设备上。App 通过同一设备上的 App Group 共享必要的本地数据，供小组件读取。</p>
-            <p>本网站使用浏览器本地存储记住你选择的网站语言。</p>
+            <h2>可选 AI 功能</h2>
+            <p>首次生成 AI 财务报告前，Earnflow 会征求你的明确同意。你主动生成报告时，App 会发送脱敏摘要，包括统计周期、货币、语言、薪资数值、收入、工作天数与工时、按类别汇总的支出，以及最多三笔大额支出的日期、分类和金额。同意后主动抽取 AI 战利品盲盒时，App 会发送所选消费人格、货币、语言和已启用的城市名称，盲盒不会发送个人财务金额。两类请求均不包含支出备注原文、目标名称原文或姓名、邮箱等直接身份信息。</p>
+            <p>请求通过 HTTPS 发送至位于香港的开发者代理，再交给阿里云百炼（千问），可能在中国大陆处理。代理返回生成结果，不持久化保存请求或生成正文。为防止滥用，代理使用随机安装标识符和可取得的来源 IP 地址，在内存中暂存其摘要及时间戳以实施每小时限流，并记录报告周期类型、请求状态和耗时等运行信息。阿里云按其自身规则处理和保留数据。你可以在 App 的「设置」→「关于」→「隐私政策」撤回授权，停止后续 AI 数据传输。</p>
         </section>
 
         <section class="document-section">
-            <h2>可选的 AI 财务报告</h2>
-            <p>首次使用前，App 会展示数据传送说明，并要求你明确授权。只有你主动生成或重新生成报告时，App 才会通过 HTTPS 将脱敏汇总发送至开发者的安全代理。代理调用阿里云百炼（DashScope）生成报告文本，结果返回 App 并保存在本地。</p>
-            <ul>
-                <li>汇总包含报告周期和起止日期、币种、报告语言、已设置的薪资数值（月薪、日薪和时薪）、收入合计、工时和工作天数。</li>
-                <li>支出数据包含总额、笔数、分类金额合计，以及最多三笔最高额支出的日期、分类和金额。</li>
-                <li>App 不会上传支出备注原文（<code>note</code>）、目标名称、联系人、照片、位置或广告标识符。</li>
-            </ul>
+            <h2>可选城市定位</h2>
+            <p>仅当你在盲盒中点击「使用定位」时，Earnflow 才请求使用 App 期间的粗略定位。App 使用 Apple 定位服务识别城市或地区名称，并在设备上缓存该名称。仅在使用在线盲盒时，AI 代理才会收到该名称。Earnflow 不会向代理发送坐标或记录行踪轨迹。你可以随时在盲盒中清除城市，或在系统设置中关闭定位权限。</p>
         </section>
 
         <section class="document-section">
-            <h2>匿名标识与限流</h2>
-            <p>报告请求可附带 App 在设备上随机生成的匿名客户端 ID，用于代理限制请求频率、防止滥用。该标识不关联你的身份，也不用于追踪。</p>
+            <h2>可选激励视频与追踪</h2>
+            <p>非 Pro 用户主动选择观看激励视频以解锁 24 小时主题试穿或额外盲盒次数时，广告由 Google Mobile Ads（AdMob）提供。若系统允许，Earnflow 仅在此时按需发出一次 App 追踪透明度（ATT）请求。拒绝追踪不影响 App 功能，也不影响观看视频后领取奖励。你可以在系统设置中更改选择。Earnflow Pro 会员始终免广告，使用 Pro 期间不会收到广告追踪请求。</p>
+            <p>AdMob 可能为投放和衡量广告而处理设备标识符、根据 IP 地址估算的大致位置、广告数据、互动记录、崩溃数据、性能数据和其他诊断数据。拒绝追踪时，系统不会提供广告标识符。</p>
         </section>
 
         <section class="document-section">
             <h2>App 内购买</h2>
-            <p>Apple 通过 StoreKit 处理 Earnflow Pro 年度订阅和终身买断。App 使用 Apple 验证过的交易识别并恢复 Pro 权益。开发者不会收到你的完整付款信息。已购买旧版终身方案的用户保留 Pro 终身权益，可用原购买的 Apple 账户恢复购买。</p>
+            <p>所有付费交易均由 Apple 通过 StoreKit 2 处理。我们会读取购买权益以解锁 Pro，无法获取你的支付卡号或 Apple 账户（Apple ID）密码。</p>
         </section>
 
         <section class="document-section">
@@ -166,8 +159,9 @@
         </section>
 
         <section class="document-section">
-            <h2>政策更新与联系方式</h2>
-            <p>政策更新会发布在本页，并更新上方日期。如有隐私疑问，请查看<a href="support.html#contact">技术支持页面的联系方式</a>。</p>
+            <h2>数据删除与技术支持</h2>
+            <p>你可以在 App 内删除支持删除的记录，也可以在 iOS 中选择「删除 App」清除设备上的全部 Earnflow 本地数据。如保留了设备备份或导出副本，请单独管理。隐私或技术支持问题可通过以下邮箱联系我们。从「关于」发起反馈时，邮件草稿会预填 App 版本、iOS 系统版本及保存在本机的随机支持编号，发送前可编辑。</p>
+            <p><a href="mailto:support@aitown.me">support@aitown.me</a></p>
         </section>
     </article>
 </main>
